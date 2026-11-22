@@ -26,6 +26,7 @@ import frc.DELib26.subsystems.swerve.swerveUtil.OdometryTrustMode;
 import frc.DELib26.subsystems.swerve.swerveUtil.SwerveConfig;
 import frc.DELib26.subsystems.swerve.swerveUtil.SwerveSubsystemConstants;
 import frc.DELib26.subsystems.vision.visionUtil.VisionFieldPoseEstimate;
+import frc.DELib26.util.Conversions;
 import frc.DELib26.util.FieldUtil;
 import frc.DELib26.util.RobotState;
 import org.littletonrobotics.junction.Logger;
@@ -138,6 +139,10 @@ public class SwerveSubsystem extends SubsystemBase {
 		var command = this.getCurrentCommand();
 		String commandName = command != null ? command.getName() : "None";
 		Logger.recordOutput(KEY + "/Command", commandName);
+		Logger.recordOutput(KEY + "/0-rot-abs", Rotation2d.fromDegrees(Conversions.wrapTo(
+			this.swerveInputs.ModuleStates[0].angle.getDegrees(), -180, 180
+		)));
+
 	}
 
 	public final void logExtendedTelemetry() {
