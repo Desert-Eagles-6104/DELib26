@@ -139,10 +139,6 @@ public class SwerveSubsystem extends SubsystemBase {
 		var command = this.getCurrentCommand();
 		String commandName = command != null ? command.getName() : "None";
 		Logger.recordOutput(KEY + "/Command", commandName);
-		Logger.recordOutput(KEY + "/0-rot-abs", Rotation2d.fromDegrees(Conversions.wrapTo(
-			this.swerveInputs.ModuleStates[0].angle.getDegrees(), -180, 180
-		)));
-
 	}
 
 	public final void logExtendedTelemetry() {

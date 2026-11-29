@@ -4,6 +4,9 @@ import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Rotation3d;
+import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.math.geometry.Translation3d;
+
 import org.littletonrobotics.junction.Logger;
 
 import java.nio.file.Files;
@@ -31,6 +34,20 @@ public class LoggerUtil {
 	 * Uses {@link Rotation3d} initialized with {@link Double#NaN}.
 	 */
 	public static final Rotation3d NO_ROTATION_3D = new Rotation3d(Double.NaN, Double.NaN, Double.NaN);
+
+	/**
+	 * A constant representing the absence of a valid 2D translation.
+	 * NaN translation2d causes the translation2d to be ignored or undrawn in AdvantageScope.
+	 * Uses {@link Translation2d} initialized with {@link Double#NaN}.
+	 */
+	public static final Translation2d NO_TRANSLATION_2D = new Translation2d(Double.NaN, Double.NaN);
+
+	/**
+	 * A constant representing the absence of a valid 3D translation.
+	 * NaN translation2d causes the translation2d to be ignored or undrawn in AdvantageScope.
+	 * Uses {@link Translation3d} initialized with {@link Double#NaN}.
+	 */
+	public static final Translation3d NO_TRANSLATION_3D = new Translation3d(Double.NaN, Double.NaN, Double.NaN);
 
 	/**
 	 * A constant representing the absence of a valid 2D pose.
@@ -76,6 +93,10 @@ public class LoggerUtil {
 
 	public static void recordOutput(String key, Rotation2d value) {
 		Logger.recordOutput(key, value == null ? NO_ROTATION_2D : value);
+	}
+
+	public static void recordOutput(String key, Translation2d value) {
+		Logger.recordOutput(key, value == null ? NO_TRANSLATION_2D : value);
 	}
 
 	public static void recordOutput(String key, Rotation3d value) {
