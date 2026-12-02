@@ -24,7 +24,7 @@ public class MotorSubsystemConfiguration {
 	 * rotors.
 	 * >1 is reduction
 	 */
-	public double unitsPerMechRot = 1.0;
+	public double positionUnitsPerMechRot = 1.0;
 
 	/**
 	 * Scale to convert **one subsystem unit** to the chosen conventional unit
@@ -65,8 +65,8 @@ public class MotorSubsystemConfiguration {
 		return this;
 	}
 
-	public MotorSubsystemConfiguration withRotationsPerPositionUnit(double rotationsPerPositionUnit) {
-		this.unitsPerMechRot = rotationsPerPositionUnit;
+	public MotorSubsystemConfiguration withPositionUnitsPerMechRot(double positionUnitsPerMechRot) {
+		this.positionUnitsPerMechRot = positionUnitsPerMechRot;
 		return this;
 	}
 

@@ -181,11 +181,11 @@ public class TalonFXIO implements MotorIO {
 	}
 
 	protected double toUnits(double positionRotations) {
-		return positionRotations * this.subsystemConfig.unitsPerMechRot;
+		return positionRotations * this.subsystemConfig.positionUnitsPerMechRot;
 	}
 
 	protected double toRotations(double units) {
-		return units / this.subsystemConfig.unitsPerMechRot;
+		return units / this.subsystemConfig.positionUnitsPerMechRot;
 	}
 
 	@Override

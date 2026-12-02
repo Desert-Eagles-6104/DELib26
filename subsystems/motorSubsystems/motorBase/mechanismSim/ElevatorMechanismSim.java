@@ -39,11 +39,11 @@ public class ElevatorMechanismSim extends MechanismSim<N2, N1, N2> {
 				SimTalonFXIO[] followerIOs) {
 
 			double rotorRotationsPerMeter = masterIO.rotorPerMech()
-				* (1.0 / subsystemConfig.unitsPerMechRot)
+				* (1.0 / subsystemConfig.positionUnitsPerMechRot)
 				* (1.0 / subsystemConfig.conventionalPerSubsystemUnit);
 
 			var softwareLimits = subsystemConfig.master.getTalonFXConfig().SoftwareLimitSwitch;
-			double metersPerMechanismRotation = subsystemConfig.unitsPerMechRot
+			double metersPerMechanismRotation = subsystemConfig.positionUnitsPerMechRot
 					* subsystemConfig.conventionalPerSubsystemUnit;
 			double minHeightMeters = softwareLimits.ReverseSoftLimitThreshold * metersPerMechanismRotation;
 			double maxHeightMeters = softwareLimits.ForwardSoftLimitThreshold * metersPerMechanismRotation;
