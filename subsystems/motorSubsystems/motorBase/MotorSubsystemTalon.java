@@ -211,6 +211,10 @@ public class MotorSubsystemTalon extends SubsystemBase {
 		return this.velocitySetpoint - this.getVelocity();
 	}
 
+	public double getVelocitySetpoint() {
+		return this.velocitySetpoint;
+	}
+
 	public double getVelocity() {
 		double velocity = this.masterInputs.mechanismVelocityRotPerSec;
 		for (MotorIOInputsAutoLogged followerInput : this.followerInputs) {
