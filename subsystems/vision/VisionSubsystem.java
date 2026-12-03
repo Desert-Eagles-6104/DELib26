@@ -13,6 +13,7 @@ import frc.DELib26.subsystems.vision.visionUtil.MegatagPoseEstimate;
 import frc.DELib26.subsystems.vision.visionUtil.VisionEstimator;
 import frc.DELib26.subsystems.vision.visionUtil.VisionFieldPoseEstimate;
 import frc.DELib26.subsystems.vision.visionUtil.VisionSubsystemConfiguration;
+import frc.DELib26.util.Loggable;
 import frc.DELib26.util.LoggerUtil;
 import frc.DELib26.util.RobotState;
 import frc.DELib26.util.RunMode;
@@ -28,7 +29,7 @@ import java.util.Set;
 
 // new subsystem for objict detection using limelights
 // http://limelight-<name>.local:5801/
-public abstract class VisionSubsystem extends VirtualSubsystem {
+public abstract class VisionSubsystem extends VirtualSubsystem implements Loggable {
 
 	private final VisionIO visionIO;
 	private final VisionIOInputs visionInputs;
