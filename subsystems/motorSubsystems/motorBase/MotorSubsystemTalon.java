@@ -11,7 +11,6 @@ import frc.DELib26.subsystems.motorSubsystems.motorBase.IOs.SimTalonFXIO;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.TalonFXIOFactory.MotorIOType;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.mechanismSim.MechanismSim;
 import frc.DELib26.util.Loggable;
-
 import org.littletonrobotics.junction.Logger;
 
 import java.util.Arrays;

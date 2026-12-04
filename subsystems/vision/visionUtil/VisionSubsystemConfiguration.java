@@ -122,7 +122,7 @@ public class VisionSubsystemConfiguration {
 	 * vision
 	 * measurement. Larger jumps will reset odometry instead of fusing.
 	 */
-	public double maxTranslationJumpMeters = 2.0;
+	public double maxTranslationJumpMeters = 20.0;//todo: rm back to 2
 	/**
 	 * Maximum allowable yaw jump (degrees) between the odometry pose and vision
 	 * measurement. Larger jumps will reset odometry instead of fusing.
