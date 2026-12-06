@@ -27,6 +27,7 @@ import frc.DELib26.subsystems.swerve.swerveUtil.SwerveConfig;
 import frc.DELib26.subsystems.swerve.swerveUtil.SwerveSubsystemConstants;
 import frc.DELib26.subsystems.vision.visionUtil.VisionFieldPoseEstimate;
 import frc.DELib26.util.FieldUtil;
+import frc.DELib26.util.Loggable;
 import frc.DELib26.util.RobotState;
 import org.littletonrobotics.junction.Logger;
 
@@ -37,7 +38,7 @@ import static edu.wpi.first.units.Units.MetersPerSecond;
 import static edu.wpi.first.units.Units.RadiansPerSecond;
 import static edu.wpi.first.units.Units.Value;
 
-public class SwerveSubsystem extends SubsystemBase {
+public class SwerveSubsystem extends SubsystemBase implements Loggable{
 	public static final String KEY = "Subsystems/Swerve";
 	// We have to put the PIDController here because we don't want to mess with
 	// their lifecycle

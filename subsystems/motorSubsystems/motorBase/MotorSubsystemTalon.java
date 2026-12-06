@@ -10,13 +10,14 @@ import frc.DELib26.motors.MotorIOInputsAutoLogged;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.IOs.SimTalonFXIO;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.TalonFXIOFactory.MotorIOType;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.mechanismSim.MechanismSim;
+import frc.DELib26.util.Loggable;
 import org.littletonrobotics.junction.Logger;
 
 import java.util.Arrays;
 import java.util.Optional;
 import java.util.function.Consumer;
 
-public class MotorSubsystemTalon extends SubsystemBase {
+public class MotorSubsystemTalon extends SubsystemBase implements Loggable {
 
 	public MotorSubsystemConfiguration configuration;
 
@@ -99,6 +100,7 @@ public class MotorSubsystemTalon extends SubsystemBase {
 		}
 	}
 
+	@Override
 	public final void logTelemetry() {
 		Logger.processInputs(this.getKey() + "/Inputs", this.masterInputs);
 
@@ -110,6 +112,7 @@ public class MotorSubsystemTalon extends SubsystemBase {
 
 	}
 
+	@Override
 	public void logExtendedTelemetry() {
 		this.logTelemetry();
 		for (int i = 0; i < this.followerIOs.length; i++) {
@@ -209,6 +212,10 @@ public class MotorSubsystemTalon extends SubsystemBase {
 
 	public double getVelocityError() {
 		return this.velocitySetpoint - this.getVelocity();
+	}
+
+	public double getVelocitySetpoint() {
+		return this.velocitySetpoint;
 	}
 
 	public double getVelocity() {

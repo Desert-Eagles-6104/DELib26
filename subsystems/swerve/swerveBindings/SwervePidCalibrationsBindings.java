@@ -12,6 +12,7 @@ import frc.DELib26.subsystems.swerve.swerveCommands.FaceHeading;
 import frc.DELib26.subsystems.swerve.swerveCommands.TeleopDrive;
 import frc.DELib26.subsystems.swerve.swerveCommands.tuning.SetDrivePidfSlotConfigs;
 import frc.DELib26.subsystems.swerve.swerveCommands.tuning.SetRotationPidConfigs;
+import frc.DELib26.subsystems.swerve.swerveCommands.tuning.SetSteerPidfSlotConfigs;
 import frc.DELib26.subsystems.swerve.swerveCommands.tuning.SwerveSysID;
 import frc.DELib26.subsystems.swerve.swerveUtil.SwerveConfig;
 import frc.DELib26.subsystems.swerve.swerveUtil.SysIdMechanism;
@@ -114,7 +115,7 @@ public class SwervePidCalibrationsBindings extends Bindings {
 					.withKA(SmartDashboard.getNumber(DRIVE_PID_KA_KEY, this.initDriveSlot0.kA))
 		);
 
-		Command setSteerPidfCmd = SetDrivePidfSlotConfigs.slot0(
+		Command setSteerPidfCmd = SetSteerPidfSlotConfigs.slot0(
 			swerve,
 			() -> new Slot0Configs()
 					.withKP(SmartDashboard.getNumber(STEER_PID_KP_KEY, this.initSteerSlot0.kP))

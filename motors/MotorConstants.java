@@ -11,19 +11,20 @@ public class MotorConstants extends CanDeviceConstants {
 	protected final MotorType motorSimType;
 
 	public MotorConstants(
-			int id,
-			String bus,
-			boolean counterClockwisePositive) {
+		int id,
+		String bus,
+		boolean counterClockwisePositive
+	) {
 		this(id, bus, counterClockwisePositive, DCMotor.getKrakenX60Foc(1), MotorType.KrakenX60);
 	}
 
 	public MotorConstants(
-			int id,
-			String bus,
-			boolean counterClockwisePositive,
-			DCMotor motorSimulationSetting,
-			MotorType motorSimType
-		) {
+		int id,
+		String bus,
+		boolean counterClockwisePositive,
+		DCMotor motorSimulationSetting,
+		MotorType motorSimType
+	) {
 		super(id, bus);
 		this.counterClockwisePositive = counterClockwisePositive;
 		this.motorSimulationSetting = motorSimulationSetting;
